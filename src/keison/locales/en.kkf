@@ -1,0 +1,222 @@
+┄ kkf: 0.3
+root
+  ├ E001_BOM
+  │    ├ title
+  │    │    └ "File starts with a UTF-8 BOM"
+  │    └ help
+  │         └ "Re-save the file as UTF-8 without BOM"
+  ├ E001_UNICODE
+  │    ├ title
+  │    │    └ "Forbidden Unicode character ({codepoint}) found"
+  │    └ help
+  │         └ "Remove unpaired surrogates or Unicode noncharacters"
+  ├ E001_ROOT
+  │    ├ title
+  │    │    └ "Missing 'root' node (found: {found})"
+  │    └ help
+  │         └ "Start the document body with a 'root' line"
+  ├ E001_TAB
+  │    ├ title
+  │    │    └ "Tab character used in structural indentation"
+  │    └ help
+  │         └ "Replace tabs with ASCII spaces in the tree prefix"
+  ├ E001_ARRAY_BRANCH
+  │    ├ title
+  │    │    └ "Malformed array branch '{branch}'"
+  │    └ help
+  │         └ "Use '╠══' or '╚══' (or '╠×' / '╚×' for breakers)"
+  ├ E001_CHAR
+  │    ├ title
+  │    │    └ "Unexpected structural character '{char}'"
+  │    └ help
+  │         └ "Use valid KEISON box-drawing connectors (├, └, ╠, ╚, etc.)"
+  ├ E001_INDENT
+  │    ├ title
+  │    │    └ "Misaligned branch column (expected {expected}, got {actual})"
+  │    └ help
+  │         └ "Align sibling branches to the same character column"
+  ├ E001_NODE
+  │    ├ title
+  │    │    └ "Unexpected node type in this container"
+  │    └ help
+  │         └ "Use ├/└ inside objects and ╠══/╚══ inside arrays"
+  ├ E002
+  │    ├ title
+  │    │    └ "Duplicate key '{key}' in the same object"
+  │    └ help
+  │         └ "Rename or remove the duplicate key"
+  ├ E003
+  │    ├ title
+  │    │    └ "Inline value ({tail}) is not allowed on key '{key}'"
+  │    └ help
+  │         └ "Place the value on a child '└' line beneath the key"
+  ├ E004
+  │    ├ title
+  │    │    └ "Key '{key}' has no value"
+  │    └ help
+  │         └ "Add a child value, or explicitly use '∅', '[]', or '{}'"
+  ├ E005_IMPLICIT
+  │    ├ title
+  │    │    └ "Implicit literal '{value}' is not allowed"
+  │    └ help
+  │         └ "Quote strings with \"...\", use lowercase true/false, or ∅ / #null for null"
+  ├ E005_STRING
+  │    ├ title
+  │    │    └ "Invalid string literal ({value})"
+  │    └ help
+  │         └ "Check closing quotes, raw string delimiters (#\"...\"#), and escape sequences"
+  ├ E005_OCTAL
+  │    ├ title
+  │    │    └ "Leading-zero number '{value}' is forbidden"
+  │    └ help
+  │         └ "Use '0o' for octal integers, or quote it if it is a string"
+  ├ E005_NUMBER
+  │    ├ title
+  │    │    └ "Invalid numeric literal ({value})"
+  │    └ help
+  │         └ "Check leading zeros, underscore placement, and radix prefix (0x / 0b / 0o)"
+  ├ E005_RANGE
+  │    ├ title
+  │    │    └ "Integer '{value}' exceeds signed 64-bit range"
+  │    └ help
+  │         └ "Use a value within Int64 bounds or store it as a string"
+  ├ E005_KEY
+  │    ├ title
+  │    │    └ "Key '{key}' must be quoted"
+  │    └ help
+  │         └ "Wrap keys starting with digits or containing symbols in \"...\""
+  ├ E005_LITERAL
+  │    ├ title
+  │    │    └ "Unrecognized value literal '{value}'"
+  │    └ help
+  │         └ "Strings must always be wrapped in double quotes"
+  ├ E006_LABEL
+  │    ├ title
+  │    │    └ "Invalid reference label '{label}'"
+  │    └ help
+  │         └ "Use letters, digits, '_', or '-' (cannot start with a digit)"
+  ├ E006_UNDEF
+  │    ├ title
+  │    │    └ "Reference label '{label}' is not defined above this line"
+  │    └ help
+  │         └ "Define '──({label})' before referencing it (forward references are disallowed)"
+  ├ E006_DUP
+  │    ├ title
+  │    │    └ "Reference label '{label}' is already defined"
+  │    └ help
+  │         └ "Use a unique label name within the document"
+  ├ E006_CHILDREN
+  │    ├ title
+  │    │    └ "Reference call '◀──({label})' cannot have child nodes"
+  │    └ help
+  │         └ "Remove child nodes under this reference key"
+  ├ E006_LIMIT
+  │    ├ title
+  │    │    └ "Reference expansion exceeded the {limit}-node safety limit"
+  │    └ help
+  │         └ "Simplify nested references to prevent expansion blowup"
+  ├ E007
+  │    ├ title
+  │    │    └ "Nesting depth exceeded the {limit}-level limit"
+  │    └ help
+  │         └ "Flatten the document structure"
+  ├ E008_DOCBOX
+  │    ├ title
+  │    │    └ "Malformed or unclosed dotted doc box"
+  │    └ help
+  │         └ "Check header '╭┄...╮', left '┆' borders, and closing '╰┄...┄╯'"
+  ├ E008_BOX_BORDER
+  │    ├ title
+  │    │    └ "Misaligned or missing Box String '│' border"
+  │    └ help
+  │         └ "Check both the left '│' column and the closing right '│'"
+  ├ E008_BOX_UNCLOSED
+  │    ├ title
+  │    │    └ "Unclosed Box String"
+  │    └ help
+  │         └ "Close the text box with '└───┘'"
+  ├ W001
+  │    ├ title
+  │    │    └ "Last sibling uses non-closing branch '{branch}'"
+  │    └ help
+  │         └ "Close the block with '{expected}' (or run 'kkf fmt')"
+  ├ W002
+  │    ├ title
+  │    │    └ "Thick branch (┣/┗) used on a value node"
+  │    └ help
+  │         └ "Thick branches are for keys only; use thin '└' for values"
+  ├ W003
+  │    ├ title
+  │    │    └ "Deprecated type label '{label}' on key '{key}'"
+  │    └ help
+  │         └ "Remove '{label}'; double lines alone denote arrays"
+  ├ W004_EXTRA_PIPE
+  │    ├ title
+  │    │    └ "Stray vertical pipe '{pipe}' beneath a closed branch"
+  │    └ help
+  │         └ "Replace it with a space or run 'kkf fmt'"
+  ├ W004_MISSING_PIPE
+  │    ├ title
+  │    │    └ "Broken vertical pipe where a sibling continues below"
+  │    └ help
+  │         └ "Restore '│' / '║' or run 'kkf fmt'"
+  ├ W005
+  │    ├ title
+  │    │    └ "Missing version header"
+  │    └ help
+  │         └ "Add '┄ kkf: 0.3' at the top of the file"
+  ├ W006
+  │    ├ title
+  │    │    └ "Active breaker comment-out (×) remains in file"
+  │    └ help
+  │         └ "Remove '×' to re-enable or delete the unused subtree"
+  ├ W007
+  │    ├ title
+  │    │    └ "Non-nullable key '{key}' holds null (∅)"
+  │    └ help
+  │         └ "Use a rounded branch (╭ / ╰) for keys that allow null"
+  ├ CLI_FILE_NOT_FOUND
+  │    ├ title
+  │    │    └ "File '{path}' was not found"
+  │    └ help
+  │         └ "Check that the file path and name are correct"
+  ├ CLI_FILE_UNREADABLE
+  │    ├ title
+  │    │    └ "Cannot read file '{path}'"
+  │    └ help
+  │         └ "Check read permissions and make sure the path is not a directory"
+  ├ CLI_INVALID_UTF8
+  │    ├ title
+  │    │    └ "File '{path}' is not valid UTF-8 text"
+  │    └ help
+  │         └ "Re-save the file with UTF-8 encoding"
+  ├ CLI_INVALID_JSON
+  │    ├ title
+  │    │    └ "Invalid JSON syntax in '{path}'"
+  │    └ help
+  │         └ "Check for missing commas, quotes, or closing brackets"
+  ├ CLI_JSON_ROOT_OBJECT
+  │    ├ title
+  │    │    └ "JSON root must be an object ({{...}})"
+  │    └ help
+  │         └ "Wrap arrays or scalar values inside a top-level JSON object"
+  ├ CLI_DIFF_ARGS
+  │    ├ title
+  │    │    └ "Specify two files to compare"
+  │    └ help
+  │         └ "Example: kkf diff before.kkf after.kkf"
+  ├ CLI_PROTECTED_CHANGED
+  │    ├ title
+  │    │    └ "Protected (┣/┗) entries were modified, added, or removed: {paths}"
+  │    └ help
+  │         └ "Verify these changes are intentional before approving"
+  ├ CLI_NO_CHANGES
+  │    ├ title
+  │    │    └ "(no semantic changes)"
+  │    └ help
+  │         └ ""
+  └ CLI_LABEL_NOT_FOUND
+       ├ title
+       │    └ "Reference label '{label}' is not defined"
+       └ help
+            └ "Check the label name against '──(...)' definitions in the file"
