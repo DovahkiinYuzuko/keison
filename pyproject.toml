@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "keison"
+version = "0.3.0"
+description = "KEISON (.kkf / Keisen Kozoka Format) v0.3 parser, CST-preserving formatter, linter, semantic diff, wired/accessible viewer, and verification suite"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+verify = [
+    "pytest>=8.0",
+    "lark>=1.2",
+    "hypothesis>=6.100",
+    "z3-solver>=4.13",
+]
+
+[dependency-groups]
+verify = [
+    "pytest>=8.0",
+    "lark>=1.2",
+    "hypothesis>=6.100",
+    "z3-solver>=4.13",
+]
+
+[project.scripts]
+kkf = "keison.cli:main"
+keison = "keison.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+keison = ["locales/*.kkf"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

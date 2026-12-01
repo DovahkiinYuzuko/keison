@@ -1,0 +1,28 @@
+┄ kkf: 0.3
+root
+  ╭┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄╮
+  ┆ CI パイプライン定義（ショーケース） ┆
+  ╰┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄╯
+  ├ defaults
+  │    ├┄ 全ジョブ共通のコンテナイメージ
+  │    ├ image ──(IMG)
+  │    │    └ "python:3.12-slim"
+  │    └ timeout_sec ──(TM)
+  │         └ 300
+  ┣ deploy_secret
+  ┃    └ "env:PROD_DEPLOY_TOKEN" ┄┄ 本番トークン（変更保護）
+  ├× debug_shell                 ┄┄ 調査時だけ × を外して通電
+  │    └ command
+  │         └ "bash -x ./dump_env.sh"
+  ├ test_job
+  │    ├ image ◀──(IMG)
+  │    ├ timeout_sec ◀──(TM)
+  │    └ script
+  │         ┌─────────────────────────────┐
+  │         │ uv sync --group verify      │
+  │         │ uv run pytest -v            │
+  │         └─────────────────────────────┘
+  └ release_job
+       ├ image ◀──(IMG)
+       ╰ dry_run_tag
+            └ ∅                  ┄┄ 通常リリース時は未指定

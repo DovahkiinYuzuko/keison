@@ -1,0 +1,41 @@
+┄ kkf: 0.3
+┄ schema: ./server.schema.json
+root
+  ╭┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄╮
+  ┆ 本番デプロイ前に debug や timeout  ┆
+  ┆ の設定値を必ずレビューすること     ┆
+  ╰┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄╯
+  ┣ app_info
+  ┃    ┣ name
+  ┃    │    └ "MyWebApp"
+  ┃    ├ version
+  ┃    │    └ "2.1.0"
+  ┃    ╰ nickname
+  ┃         └ ∅           ┄┄ 未設定を明示
+  ├× legacy_mode          ┄┄ 旧機能（断線中）
+  │    └ enabled
+  │         └ true
+  ├ server
+  │    ├┄ ポート変更時はFW申請が必要
+  │    ├ host
+  │    │    └ "192.168.1.10"
+  │    ├ timeout_ms ──(TM)
+  │    │    └ 30_000
+  │    └ ports
+  │         ╠══ 80
+  │         ╚══ 443
+  ├ users
+  │    ╠══ ┄┄ [0]
+  │    ║    ├ id
+  │    ║    │    └ 101
+  │    ║    └ name
+  │    ║         └ "佐藤 健太"
+  │    ╚══ ┄┄ [1]
+  │         ├ id
+  │         │    └ 102
+  │         └ name
+  │              └ "鈴木 花子"
+  └ worker
+       ├ timeout_ms ◀──(TM)
+       └ labels
+            └ []

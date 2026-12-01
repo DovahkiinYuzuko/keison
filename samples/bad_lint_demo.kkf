@@ -1,0 +1,21 @@
+root
+  ┣ name
+  │    ┗ "太線を値ノードに使ってしまった"
+  ├ escape_attempt "1行書きは禁止！"
+  ├ country
+  │    └ no
+  ├ octal_trap
+  │    └ 010
+  ├ dup_key
+  │    └ 1
+  ├ dup_key
+  │    └ 2
+  ├ early_ref ◀──(LATE)
+  ├ defined_later ──(LATE)
+  │    └ 42
+  ├× forgotten_breaker
+  │    └ true
+  ├ null_on_regular
+  │    └ ∅
+  ├ ports [Array]
+  │    ╠══ 80

@@ -1,0 +1,14 @@
+{
+  "banner": "ようこそ KSON の世界へ！\n本文に │ があっても大丈夫",
+  "windows_path": "C:\\Users\\admin\\config.kson",
+  "numbers": {
+    "hex": 65280,
+    "oct": 493,
+    "bin": 10
+  },
+  "matrix": [[1, 2], [3, 4]],
+  "empty": {
+    "obj": {},
+    "nil": null
+  }
+}

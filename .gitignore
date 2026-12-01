@@ -1,0 +1,32 @@
+# project:kson-v0.2-workspace
+*
+!.gitignore
+# ---AUTO-Generated---
+# .gitignores/grammar.gitignore
+!grammar/
+!grammar/**
+# .gitignores/root.gitignore
+!README.md
+!README.*.md
+!NOTICE.md
+!LICENSE.*
+!SPEC.md
+!issue.md
+
+!.gitattributes
+
+!pyproject.toml
+# .gitignores/samples.gitignore
+!samples/
+!samples/**
+# .gitignores/src.gitignore
+!src/
+!src/kson/
+!src/kson/*.py
+!src/kson/locales/
+!src/kson/locales/*.kson
+# .gitignores/tests.gitignore
+!tests/
+!tests/*.py
+!tests/conformance/
+!tests/conformance/**

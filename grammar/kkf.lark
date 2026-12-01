@@ -1,0 +1,59 @@
+// KEISON (.kkf) Draft v0.3 Formal Grammar (post-layout INDENT/DEDENT token stream)
+// Synchronized with src/keison/evaluator.py for Lark Earley ambiguity='explicit' verification.
+
+start: meta_header* "root" NEWLINE object_body?
+
+meta_header: META_HEADER NEWLINE
+
+object_body: INDENT object_entry+ DEDENT
+
+object_entry: key_branch key_name ref_call INLINE_COMMENT? NEWLINE               -> ref_entry
+            | key_branch key_name ref_def? INLINE_COMMENT? NEWLINE value_block   -> kv_entry
+            | SIBLING_COMMENT NEWLINE                                            -> sibling_comment
+
+value_block: INDENT (scalar_branch | array_body | object_body_inline) DEDENT
+object_body_inline: object_entry+
+
+scalar_branch: CORNER_BRANCH scalar INLINE_COMMENT? NEWLINE
+
+array_body: array_entry+
+array_entry: ARRAY_BRANCH scalar INLINE_COMMENT? NEWLINE                         -> array_scalar
+           | ARRAY_BRANCH INLINE_COMMENT? NEWLINE INDENT array_nested DEDENT     -> array_complex
+
+array_nested: object_entry+ | array_body
+
+key_branch: NON_CORNER_KEY_BRANCH | CORNER_BRANCH
+key_name: IDENT | ESCAPED_STRING
+ref_def: "──(" IDENT ")"
+ref_call: "◀──(" IDENT ")"
+
+scalar: ESCAPED_STRING
+      | RAW_STRING
+      | INT_LITERAL
+      | FLOAT_LITERAL
+      | BOOL_LITERAL
+      | NULL_LITERAL
+      | EMPTY_ARRAY
+      | EMPTY_OBJECT
+
+META_HEADER: /┄[ ]+[A-Za-z_-][A-Za-z0-9_-]*[ ]*:[^\n]*/
+SIBLING_COMMENT: /(├┄|└┄)[^\n]*/
+INLINE_COMMENT: /┄┄[^\n]*/
+
+NON_CORNER_KEY_BRANCH: "├" | "┣" | "┗" | "╭" | "╰"
+CORNER_BRANCH: "└"
+ARRAY_BRANCH: "╠══" | "╚══"
+
+BOOL_LITERAL: "true" | "false"
+NULL_LITERAL: "∅" | "#null"
+EMPTY_ARRAY: "[]"
+EMPTY_OBJECT: "{}"
+FLOAT_LITERAL: "#inf" | "#-inf" | "#nan"
+             | /[+-]?(0|[1-9](_?[0-9])*)(\.[0-9](_?[0-9])*([eE][+-]?[0-9](_?[0-9])*)?|[eE][+-]?[0-9](_?[0-9])*)/
+INT_LITERAL: /[+-]?(0[xX][0-9A-Fa-f](_?[0-9A-Fa-f])*|0[bB][01](_?[01])*|0[oO][0-7](_?[0-7])*|[1-9](_?[0-9])*|0)/
+RAW_STRING: /###"(?:(?!"###)[\s\S])*"###|##"(?:(?!"##)[\s\S])*"##|#"(?:(?!"#)[\s\S])*"#/
+IDENT: /[A-Za-z_-][A-Za-z0-9_-]*/
+
+%import common.ESCAPED_STRING
+%declare INDENT DEDENT NEWLINE
+%ignore /[ ]+/

@@ -1,0 +1,20 @@
+{
+  "app_info": {
+    "name": "MyWebApp",
+    "version": "2.1.0",
+    "nickname": null
+  },
+  "server": {
+    "host": "192.168.1.10",
+    "timeout_ms": 30000,
+    "ports": [80, 443]
+  },
+  "users": [
+    {"id": 101, "name": "佐藤 健太"},
+    {"id": 102, "name": "鈴木 花子"}
+  ],
+  "worker": {
+    "timeout_ms": 30000,
+    "labels": []
+  }
+}

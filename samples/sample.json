@@ -1,0 +1,18 @@
+{
+  "service": "kson-demo",
+  "replicas": 3,
+  "timeout_ms": 15000,
+  "maintenance_notice": "ただいまメンテナンス中です。\n終了予定: 03:00 JST",
+  "endpoints": [
+    {
+      "path": "/health",
+      "methods": ["GET"]
+    },
+    {
+      "path": "/v1/items",
+      "methods": ["GET", "POST"]
+    }
+  ],
+  "deprecated_flag": null,
+  "extra_headers": {}
+}
