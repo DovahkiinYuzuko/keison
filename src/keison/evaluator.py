@@ -1,4 +1,4 @@
-"""Evaluate a DocumentCST into Python/JSON data with KEISON (.kkf) v1.0.0 semantic checks."""
+"""Evaluate a DocumentCST into Python/JSON data with KEISON (.kkf) v1.0.1 semantic checks."""
 
 from __future__ import annotations
 
