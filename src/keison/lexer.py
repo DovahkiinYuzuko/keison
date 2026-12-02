@@ -134,7 +134,7 @@ def tokenize(source: str, diags: List[Diagnostic]) -> Tuple[Dict[str, str], List
         diags.append(Diagnostic("ERROR", "E001_ROOT", 1, 0, params={"found": "<EOF>"}, debug_info="missing root"))
         return meta, [], lines
 
-    if "kkf" not in meta and "kson" not in meta:
+    if "kkf" not in meta and "keison" not in meta:
         diags.append(Diagnostic("WARN", "W005", 1, 0, debug_info="meta header 'kkf' absent"))
 
     # 2. Body lines (FSM: NORMAL <-> DOC_BOX | BOX_STRING)

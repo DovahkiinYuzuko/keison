@@ -2,11 +2,11 @@
 root
   ├ banner
   │    ┌──────────────────────────────┐
-  │    │ ようこそ KSON の世界へ！     │
+  │    │ ようこそ keison の世界へ！     │
   │    │ 本文に │ があっても大丈夫    │
   │    └──────────────────────────────┘
   ├ windows_path
-  │    └ #"C:\Users\admin\config.kson"#
+  │    └ #"C:\Users\admin\config.keison"#
   ├ numbers
   │    ├ hex
   │    │    └ 0xFF_00

@@ -191,8 +191,6 @@ ascii_tree = render_view(source, mode="ascii")
 
 ```bash
 pytest -v
-# またはローカル実行ラッパーを使う場合
-python3 test-scripts/python/run_all.py
 ```
 
 検証スイート（`verify` 依存グループ）では、適合テスト（`tests/conformance/`）に加え、実装と同期した `grammar/kkf.lark` に対する Lark Earley 曖昧性検証、`Hypothesis` によるプロパティテスト、`Z3` ソルバによる制約検証、および FSM・縦線総当たりの軽量モデル検査を実行します。

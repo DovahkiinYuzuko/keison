@@ -170,12 +170,12 @@ def format_cst(doc: DocumentCST) -> str:
     lines: List[str] = []
     if "kkf" in doc.meta:
         lines.append(f"┄ kkf: {doc.meta['kkf']}")
-    elif "kson" in doc.meta:
-        lines.append(f"┄ kson: {doc.meta['kson']}")
+    elif "keison" in doc.meta:
+        lines.append(f"┄ keison: {doc.meta['keison']}")
     else:
         lines.append("┄ kkf: 1.0")
     for mk, mv in doc.meta.items():
-        if mk in ("kkf", "kson"):
+        if mk in ("kkf", "keison"):
             continue
         lines.append(f"┄ {mk}: {mv}")
     lines.append("root")

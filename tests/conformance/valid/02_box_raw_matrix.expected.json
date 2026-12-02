@@ -1,6 +1,6 @@
 {
-  "banner": "ようこそ KSON の世界へ！\n本文に │ があっても大丈夫",
-  "windows_path": "C:\\Users\\admin\\config.kson",
+  "banner": "ようこそ keison の世界へ！\n本文に │ があっても大丈夫",
+  "windows_path": "C:\\Users\\admin\\config.keison",
   "numbers": {
     "hex": 65280,
     "oct": 493,
