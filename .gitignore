@@ -29,3 +29,6 @@
 !tests/*.py
 !tests/conformance/
 !tests/conformance/**
+# .gitignores/tools.gitignore
+!tools/
+!tools/release.py
