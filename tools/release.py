@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 """Cross-platform release helper for KEISON (.kkf / KEISON Kouzouka Format).
 
-Updates pyproject.toml version and v<version> references across tracked docs/source,
-runs pytest, commits, tags v<version>, and pushes to origin.
+Updates pyproject.toml version and KEISON v<version> references across tracked
+docs/source, runs pytest, commits, tags v<version>, and pushes to origin.
 
 Works regardless of where this script is placed inside the repository (detects
 repo root via `git rev-parse --show-toplevel`).
 
 Examples:
-    python tools/release.py 1.0.2 --dry-run
-    python tools/release.py 1.0.2
-    python tools/release.py v1.0.2 --no-push
+    python tools/release.py 1.0.3 --dry-run
+    python tools/release.py 1.0.3
+    python tools/release.py v1.0.3 --no-push
 """
 
 from __future__ import annotations
@@ -33,7 +33,11 @@ TARGET_FILES = [
     "src/keison/formatter.py",
 ]
 
-VERSION_RE = re.compile(r"^\d+\.\d+\.\d+([a-zA-Z0-9.\-]+)?$")
+VERSION_RE = re.compile(r"^\d+\.\d+\.\d+(?:[a-zA-Z0-9.-]*[a-zA-Z0-9])?$")
+PYPROJECT_VERSION_RE = re.compile(r'(?m)^version\s*=\s*"([^"]+)"')
+KEISON_VERSION_RE = re.compile(
+    r"(KEISON[^\n]*?(?<![0-9A-Za-z._-]))v(\d+\.\d+\.\d+(?:[a-zA-Z0-9.-]*[a-zA-Z0-9])?)(?![0-9A-Za-z_-])"
+)
 
 
 def run_git(repo_root: Path, *args: str, capture: bool = False) -> subprocess.CompletedProcess:
@@ -60,11 +64,39 @@ def find_repo_root() -> Path:
     return Path(proc.stdout.strip()).resolve()
 
 
+def replace_versions(rel: str, text: str, new_ver: str) -> tuple[str, int, list[str]]:
+    """Update version strings in a target file regardless of prior version drift.
+
+    Returns (updated_text, match_count, found_versions).
+    """
+    updated = text
+    match_count = 0
+    found_versions: list[str] = []
+
+    if rel == "pyproject.toml":
+        def _repl_pyproject(m: re.Match[str]) -> str:
+            nonlocal match_count
+            match_count += 1
+            found_versions.append(m.group(1))
+            return f'version = "{new_ver}"'
+
+        updated = PYPROJECT_VERSION_RE.sub(_repl_pyproject, updated, count=1)
+
+    def _repl_keison(m: re.Match[str]) -> str:
+        nonlocal match_count
+        match_count += 1
+        found_versions.append(f"v{m.group(2)}")
+        return f"{m.group(1)}v{new_ver}"
+
+    updated = KEISON_VERSION_RE.sub(_repl_keison, updated)
+    return updated, match_count, found_versions
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description="Bump KEISON version across files, run tests, commit, tag v<version>, and push."
     )
-    parser.add_argument("version", help="New version (e.g. 1.0.2 or v1.0.2)")
+    parser.add_argument("version", help="New version (e.g. 1.0.3 or v1.0.3)")
     parser.add_argument("--dry-run", action="store_true", help="Preview changes without modifying files or git")
     parser.add_argument("--no-push", action="store_true", help="Create commit and tag locally without pushing")
     parser.add_argument("--skip-tests", action="store_true", help="Skip running pytest before committing")
@@ -74,7 +106,7 @@ def main(argv: list[str] | None = None) -> int:
 
     new_ver = re.sub(r"^[vV]", "", args.version.strip())
     if not VERSION_RE.match(new_ver):
-        print(f"ERROR: バージョン形式が不正です: '{args.version}'（例: 1.0.2 または v1.0.2）", file=sys.stderr)
+        print(f"ERROR: バージョン形式が不正です: '{args.version}'（例: 1.0.3 または v1.0.3）", file=sys.stderr)
         return 1
     tag_name = f"v{new_ver}"
 
@@ -109,7 +141,7 @@ def main(argv: list[str] | None = None) -> int:
     # Read current version from pyproject.toml
     pyproject_path = repo_root / "pyproject.toml"
     pyproject_text = pyproject_path.read_text(encoding="utf-8")
-    m = re.search(r'(?m)^version\s*=\s*"([^"]+)"', pyproject_text)
+    m = PYPROJECT_VERSION_RE.search(pyproject_text)
     if not m:
         print("ERROR: pyproject.toml から現在の version を読み取れませんでした。", file=sys.stderr)
         return 1
@@ -121,33 +153,30 @@ def main(argv: list[str] | None = None) -> int:
 
     print(f"バージョン更新: {old_ver} -> {new_ver} (タグ: {tag_name})")
 
-    old_esc = re.escape(old_ver)
     changed_files: list[str] = []
 
     for rel in TARGET_FILES:
         full_path = repo_root / rel
         if not full_path.is_file():
+            print(f"  [WARN] ファイルが見つかりません: {rel}", file=sys.stderr)
             continue
 
         orig = full_path.read_text(encoding="utf-8")
-        updated = orig
+        updated, match_count, found_versions = replace_versions(rel, orig, new_ver)
 
-        if rel == "pyproject.toml":
-            updated = re.sub(
-                rf'(?m)^version\s*=\s*"{old_esc}"',
-                f'version = "{new_ver}"',
-                updated,
-            )
-        updated = re.sub(rf"v{old_esc}(?![0-9A-Za-z._-])", f"v{new_ver}", updated)
+        if match_count == 0:
+            print(f"  [WARN] バージョン表記が見つかりませんでした: {rel}", file=sys.stderr)
+            continue
 
         if updated != orig:
             changed_files.append(rel)
+            unique_from = ", ".join(dict.fromkeys(found_versions))
             if args.dry_run:
-                print(f"  [DryRun] UPDATE: {rel}")
+                print(f"  [DryRun] UPDATE: {rel} ({unique_from} -> v{new_ver})")
             else:
                 # Always write UTF-8 (no BOM) with LF line endings
                 full_path.write_text(updated.replace("\r\n", "\n"), encoding="utf-8", newline="\n")
-                print(f"  [OK] {rel}")
+                print(f"  [OK] {rel} ({unique_from} -> v{new_ver})")
 
     if not changed_files:
         print("ERROR: 置換対象が見つかりませんでした。", file=sys.stderr)
