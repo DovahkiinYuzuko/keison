@@ -9,6 +9,9 @@
 # .gitignores/assets.gitignore
 !assets/
 !assets/*.png
+# .gitignores/grammer.gitignore
+!grammer/
+!grammer/*.kkf
 # .gitignores/root.gitignore
 !README.md
 !README.*.md
