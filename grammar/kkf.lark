@@ -1,4 +1,4 @@
-// KEISON (.kkf) v1.0.0 Formal Grammar (post-layout INDENT/DEDENT token stream)
+// KEISON (.kkf) v1.0.3 Formal Grammar (post-layout INDENT/DEDENT token stream)
 // Synchronized with src/keison/evaluator.py for Lark Earley ambiguity='explicit' verification.
 
 start: meta_header* "root" NEWLINE object_body?

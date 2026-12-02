@@ -1,4 +1,4 @@
-# KEISON (`.kkf` / KEISON Kouzouka Format) v1.0.2
+# KEISON (`.kkf` / KEISON Kouzouka Format) v1.0.3
 
 **目に優しく、手に優しくない構造化フォーマット（KEISON / `.kkf`）** の Python 3.10+ 製パーサおよびツールチェーンです。名前は「**罫線** ＋ J**SON**」に由来し、拡張子 `.kkf` は **KEISON Kouzouka Format** を表します。`.kkf` ファイルまたは既存の JSON を入力に取り、厳格評価した JSON・正規化 `.kkf`・構造 diff・物理配線ビュー・Markdown 設定リファレンスを出力します。コア実行は外部依存ゼロ（Python 標準ライブラリのみ）で動作します。
 
@@ -200,7 +200,7 @@ pytest -v
 
 | パス | 役割 |
 | :--- | :--- |
-| `SPEC.md` | KEISON (`.kkf`) v1.0.2 正規仕様書（構文・型・値域・診断コード・CST 契約） |
+| `SPEC.md` | KEISON (`.kkf`) v1.0.3 正規仕様書（構文・型・値域・診断コード・CST 契約） |
 | `grammar/kkf.lark` | 実装と同期した Lark Earley 曖昧性検証用の形式文法 |
 | `pyproject.toml` | パッケージ定義（`keison`）、`kkf` / `keison` エントリポイント、`verify` 依存グループ |
 | `src/keison/` | 本体パッケージ（`lexer`, `cst`, `parser`, `evaluator`, `formatter`, `diff`, `view`, `doc`, `linter`, `diagnostics`, `i18n`, `cli`, `locales/{ja,en}.kkf`） |

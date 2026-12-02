@@ -1,4 +1,4 @@
-"""KEISON (.kkf) v1.0.2 CLI (parse, lint, fmt, diff, view, trace, doc)."""
+"""KEISON (.kkf) v1.0.3 CLI (parse, lint, fmt, diff, view, trace, doc)."""
 
 from __future__ import annotations
 

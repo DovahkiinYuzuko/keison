@@ -88,7 +88,7 @@ def _format_box_string(text: str, prefix: str) -> List[str]:
 
 
 def format_kkf(data: Dict[str, Any], include_array_indices: bool = True, schema: Optional[str] = None) -> str:
-    """Format a Python dict / JSON object into canonical KEISON (.kkf) v1.0.1."""
+    """Format a Python dict / JSON object into canonical KEISON (.kkf) v1.0.3."""
     lines: List[str] = ["┄ kkf: 1.0"]
     if schema:
         lines.append(f"┄ schema: {schema}")
