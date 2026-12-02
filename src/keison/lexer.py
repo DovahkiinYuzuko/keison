@@ -1,4 +1,4 @@
-"""Encoding validation, Box/Doc-Box scanning, and line tokenization for KEISON (.kkf) v0.3."""
+"""Encoding validation, Box/Doc-Box scanning, and line tokenization for KEISON (.kkf) v1.0.0."""
 
 from __future__ import annotations
 

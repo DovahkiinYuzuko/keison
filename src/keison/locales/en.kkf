@@ -1,4 +1,4 @@
-┄ kkf: 0.3
+┄ kkf: 1.0
 root
   ├ E001_BOM
   │    ├ title
@@ -164,7 +164,7 @@ root
   │    ├ title
   │    │    └ "Missing version header"
   │    └ help
-  │         └ "Add '┄ kkf: 0.3' at the top of the file"
+  │         └ "Add '┄ kkf: 1.0' at the top of the file"
   ├ W006
   │    ├ title
   │    │    └ "Active breaker comment-out (×) remains in file"

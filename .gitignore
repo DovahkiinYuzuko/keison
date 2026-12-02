@@ -1,7 +1,10 @@
-# project:keison-v0.3.0-workspace
+# project:keison
 *
 !.gitignore
 # ---AUTO-Generated---
+# .gitignores/assets.gitignore
+!assets/
+!assets/*.png
 # .gitignores/root.gitignore
 !README.md
 !README.*.md

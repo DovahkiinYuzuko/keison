@@ -58,5 +58,5 @@ def test_cli_fmt_supports_stdin_for_both_kkf_and_json(monkeypatch, capsys) -> No
     monkeypatch.setattr("sys.stdin", io.StringIO('{"port": 443}'))
     assert cli_main(["fmt", "--from-json", "-"]) == 0
     out_json = capsys.readouterr().out
-    assert "┄ kkf: 0.3" in out_json
+    assert "┄ kkf: 1.0" in out_json
     assert "443" in out_json

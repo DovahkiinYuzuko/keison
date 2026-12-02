@@ -1,4 +1,4 @@
-"""KEISON (.kkf / Keisen Kozoka Format) v0.3."""
+"""KEISON (.kkf / KEISON Kouzouka Format) v1.0.0."""
 
 from keison.diagnostics import Diagnostic, KkfError
 from keison.diff import DiffEntry, diff_kkf, diff_values, render_diff_tree
