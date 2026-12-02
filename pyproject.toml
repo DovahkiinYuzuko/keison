@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=69.0"]
+requires = ["setuptools>=77.0.3", "packaging>=24.2"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -8,7 +8,17 @@ version = "1.0.0"
 description = "KEISON (.kkf / KEISON Kouzouka Format) v1.0.0 parser, CST-preserving formatter, linter, semantic diff, wired/accessible viewer, and verification suite"
 readme = "README.md"
 requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE.MIT"]
+authors = [
+    { name = "Yuzuko Underson" },
+]
 dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/DovahkiinYuzuko/keison"
+Repository = "https://github.com/DovahkiinYuzuko/keison"
+Issues = "https://github.com/DovahkiinYuzuko/keison/issues"
 
 [project.optional-dependencies]
 verify = [
