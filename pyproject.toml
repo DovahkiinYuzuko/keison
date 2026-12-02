@@ -3,7 +3,7 @@ requires = ["setuptools>=77.0.3", "packaging>=24.2"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "keison"
+name = "keison_kouzouka_format"
 version = "1.0.0"
 description = "KEISON (.kkf / KEISON Kouzouka Format) v1.0.0 parser, CST-preserving formatter, linter, semantic diff, wired/accessible viewer, and verification suite"
 readme = "README.md"
