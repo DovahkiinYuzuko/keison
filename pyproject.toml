@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "keison_kouzouka_format"
-version = "1.0.1"
-description = "KEISON (.kkf / KEISON Kouzouka Format) v1.0.1 parser, CST-preserving formatter, linter, semantic diff, wired/accessible viewer, and verification suite"
+version = "1.0.2"
+description = "KEISON (.kkf / KEISON Kouzouka Format) v1.0.2 parser, CST-preserving formatter, linter, semantic diff, wired/accessible viewer, and verification suite"
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
